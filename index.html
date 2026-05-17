@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+
+  <!-- مهم جدًا للجوال -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Technest - دورة صناعة أفلام الكرتون بالذكاء الاصطناعي</title>
+
+  <!-- خط Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: #0B1020;
+      color: #EAF1FF;
+      line-height: 1.8;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 16, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 18px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 900;
+      color: #2BD4F0;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #EAF1FF;
+      text-decoration: none;
+      margin-right: 20px;
+      font-size: 16px;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      color: #2BD4F0;
+    }
+
+    .nav-btn {
+      background: #2E7CF6;
+      padding: 10px 18px;
+      border-radius: 12px;
+      color: white !important;
+      font-weight: 700;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 90px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at top right, rgba(46,124,246,0.35), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(123,77,255,0.30), transparent 35%),
+        #0B1020;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(43, 212, 240, 0.12);
+      color: #2BD4F0;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      border: 1px solid rgba(43, 212, 240, 0.25);
+    }
+
+    h1 {
+      font-size: 58px;
+      line-height: 1.25;
+      margin: 0 0 22px;
+      font-weight: 900;
+    }
+
+    .highlight {
+      color: #2BD4F0;
+    }
+
+    .hero p {
+      font-size: 23px;
+      color: #C3CCE6;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 30px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 17px;
+      transition: 0.2s;
+    }
+
+    .primary-btn {
+      background: #2E7CF6;
+      color: white;
+      box-shadow: 0 12px 35px rgba(46, 124, 246, 0.35);
+    }
+
+    .secondary-btn {
+      background: rgba(255,255,255,0.06);
+      color: #EAF1FF;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .hero-image {
+      background: #111739;
+      padding: 18px;
+      border-radius: 32px;
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: 0 30px 90px rgba(0,0,0,0.45);
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 24px;
+      display: block;
+    }
+
+    section {
+      padding: 95px 35px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-title h2 {
+      font-size: 44px;
+      margin: 0 0 15px;
+      color: #2BD4F0;
+      font-weight: 900;
+    }
+
+    .section-title p {
+      max-width: 760px;
+      margin: auto;
+      color: #C3CCE6;
+      font-size: 20px;
+    }
+
+    .problem-box {
+      background: linear-gradient(135deg, #111739, #171E45);
+      padding: 45px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+
+    .problem-box h2 {
+      font-size: 40px;
+      color: #EAF1FF;
+      margin-bottom: 20px;
+    }
+
+    .problem-box p {
+      color: #C3CCE6;
+      font-size: 22px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: #111739;
+      border-radius: 26px;
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(43, 212, 240, 0.35);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 25px;
+      margin: 0 0 10px;
+      color: #EAF1FF;
+    }
+
+    .card p {
+      color: #C3CCE6;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .benefit {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 24px;
+      border-radius: 22px;
+    }
+
+    .benefit strong {
+      color: #2BD4F0;
+      font-size: 22px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .benefit p {
+      margin: 0;
+      color: #C3CCE6;
+      font-size: 18px;
+    }
+
+    .offer {
+      background:
+        linear-gradient(135deg, rgba(46,124,246,0.95), rgba(123,77,255,0.95));
+      border-radius: 34px;
+      padding: 65px 35px;
+      text-align: center;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.42);
+    }
+
+    .offer h2 {
+      font-size: 46px;
+      margin: 0 0 15px;
+      color: white;
+      font-weight: 900;
+    }
+
+    .offer p {
+      color: rgba(255,255,255,0.88);
+      font-size: 22px;
+      max-width: 740px;
+      margin: auto;
+    }
+
+    .price {
+      font-size: 56px;
+      font-weight: 900;
+      margin: 28px 0;
+      color: white;
+    }
+
+    .small-note {
+      color: rgba(255,255,255,0.75);
+      font-size: 16px;
+      margin-top: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px;
+      background: #080C18;
+      color: #9AA6CB;
+      font-size: 15px;
+    }
+
+    /* ========================= */
+    /* تصميم الجوال */
+    /* ========================= */
+
+    @media (max-width: 900px) {
+      header {
+        padding: 16px 22px;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      nav a {
+        margin-right: 0;
+        font-size: 14px;
+      }
+
+      .hero {
+        padding: 60px 24px;
+        min-height: auto;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+
+      .hero p {
+        font-size: 19px;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title h2 {
+        font-size: 33px;
+      }
+
+      .section-title p {
+        font-size: 18px;
+      }
+
+      .problem-box {
+        padding: 30px 22px;
+      }
+
+      .problem-box h2 {
+        font-size: 30px;
+      }
+
+      .problem-box p {
+        font-size: 18px;
+      }
+
+      .offer h2 {
+        font-size: 34px;
+      }
+
+      .price {
+        font-size: 42px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Technest</div>
+
+    <nav>
+      <a href="#benefits">الفوائد</a>
+      <a href="#course">محتوى الدورة</a>
+      <a href="#offer" class="nav-btn">اشترك الآن</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+
+      <div>
+        <span class="badge">دورة عملية لصناعة أفلام الكرتون بالذكاء الاصطناعي</span>
+
+        <h1>
+          اصنع محتوى كرتوني مبهر
+          <span class="highlight">بدون ما تطلع بوجهك</span>
+        </h1>
+
+        <p>
+          تعلم كيف تحوّل فكرتك إلى فيديو كرتوني كامل باستخدام الذكاء الاصطناعي…
+          من كتابة السكربت، إلى تصميم الشخصيات، إلى التحريك والمونتاج.
+        </p>
+
+        <div class="buttons">
+          <a href="#offer" class="btn primary-btn">ابدأ الآن 🔥</a>
+          <a href="#course" class="btn secondary-btn">شوف ماذا ستتعلم</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="./hero.png" alt="صورة هيرو للدورة">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Problem Section -->
+  <section>
+    <div class="problem-box">
+      <h2>تبغى تصنع محتوى… بس ما تبغى تظهر؟</h2>
+      <p>
+        كثير ناس عندهم أفكار قوية، لكن يوقفهم التصوير، الصوت، المعدات، أو الخوف من الظهور.
+        في هذه الدورة تتعلم طريقة تخليك تصنع محتوى كامل بشخصيات كرتونية تتكلم عنك وتقدم فكرتك بأسلوب مختلف.
+      </p>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section id="benefits">
+    <div class="section-title">
+      <h2>كيف حتتغير تجربتك بعد الدورة؟</h2>
+      <p>
+        الدورة مصممة عشان تنقلك من مرحلة “ما أعرف أبدأ” إلى مرحلة إنتاج محتوى كرتوني واضح وجاهز للنشر.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="benefit">
+        <strong>تنتج بدون ظهور</strong>
+        <p>تقدر تصنع فيديوهات كاملة بدون تصوير وجهك وبدون ما تعتمد على كاميرا أو استوديو.</p>
+      </div>
+
+      <div class="benefit">
+        <strong>تبني أسلوب مختلف</strong>
+        <p>تخلي محتواك يطلع بشكل كرتوني جذاب يلفت الانتباه وسط زحمة المحتوى التقليدي.</p>
+      </div>
+
+      <div class="benefit">
+        <strong>تشتغل من جوالك</strong>
+        <p>تتعلم خطوات عملية بأدوات سهلة تساعدك تبدأ حتى لو ما عندك خبرة تقنية كبيرة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Course Content -->
+  <section id="course">
+    <div class="section-title">
+      <h2>ماذا ستتعلم داخل الدورة؟</h2>
+      <p>
+        خطوات واضحة لبناء فيديو كرتوني كامل من الفكرة إلى النشر.
+      </p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <img src="./hero2.png" alt="صناعة الشخصيات">
+        <h3>صناعة الشخصيات</h3>
+        <p>
+          تتعلم كيف تنشئ شخصية كرتونية ثابتة وتستخدمها في مشاهد مختلفة بدون ما يتغير شكلها كل مرة.
+        </p>
+      </div>
+
+      <div class="card">
+        <img src="./hero3.png" alt="تحريك الفيديو">
+        <h3>التحريك والإخراج</h3>
+        <p>
+          تتعلم كيف تحرك الشخصية، تضبط المشاهد، وتطلع الفيديو بشكل جذاب يناسب الريلز والمحتوى القصير.
+        </p>
+      </div>
+
+      <div class="card">
+        <img src="./hero.png" alt="إنتاج المحتوى">
+        <h3>إنتاج محتوى كامل</h3>
+        <p>
+          تتعلم كيف تجمع السكربت، الصور، الحركة، الصوت، والمونتاج في فيديو واحد جاهز للنشر.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Offer Section -->
+  <section id="offer">
+    <div class="offer">
+      <h2>ابدأ صناعة محتواك الآن</h2>
+
+      <p>
+        بدل ما تظل تفكر كيف تبدأ، خذ الطريقة كاملة وابدأ تصنع محتوى كرتوني بأسلوبك الخاص.
+      </p>
+
+      <div class="price">132 ريال فقط</div>
+
+      <!-- غيّر الرابط هنا إلى رابط سلة -->
+      <a href="https://example.com" class="btn primary-btn">اشترك الآن</a>
+
+      <div class="small-note">
+        بعد الضغط على الزر سيتم تحويلك إلى صفحة الدفع.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Technest — محتواك يتكلم عنك
+  </footer>
+
+</body>
+</html>
